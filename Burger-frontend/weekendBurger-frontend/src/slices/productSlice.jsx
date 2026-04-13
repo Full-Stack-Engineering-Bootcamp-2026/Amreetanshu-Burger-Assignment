@@ -3,9 +3,19 @@ import axios from "axios";
 
 export const fetchProducts = createAsyncThunk(
     "products/fetch",
-    async (query = "") => {
-        const res = await axios.get(`http://localhost:5000/api/products${query}`);
+    
+    async ({type,category,search}={}) => {
+        let params ={};
+
+        if(type) params.type =type;
+        if(category) params.category =category;
+        if(search) params.search =search;
+
+        console.log(search);
+        const res = await axios.get("http://localhost:5000/api/products",{ params });
         return res.data;
+        
+        
     }
 );
 

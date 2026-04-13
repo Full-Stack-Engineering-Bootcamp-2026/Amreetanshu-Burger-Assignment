@@ -49,6 +49,21 @@ const check = async(req,res)=>{
         res.status(500).json({error:"Something went off"});
     }
 
+			 
+
 };
 
-module.exports ={check};
+const getOrders = async (req, res) => {			
+        try {			
+        const orders = await Order.findAll({			
+        order: [["createdAt", "DESC"]]	
+        });			
+                    
+        res.json(orders);			
+        } catch (err) {			
+        console.log(err);			
+        res.status(500).json({ error: "Error fetching orders" });			
+        }			
+    };		
+
+module.exports ={check,getOrders};

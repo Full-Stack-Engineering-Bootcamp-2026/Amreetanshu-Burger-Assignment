@@ -13,8 +13,11 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use("/api/orders",orderRoutes);
+
+
 app.use("/api/products",productRoutes);
+console.log("Mounting order route");
+app.use("/api/orders",orderRoutes);
 
 app.get("/",(req,res)=>{
     res.send("Weekend Burgers Running");

@@ -1,10 +1,12 @@
 const Product = require("../models/Product");
+const Sequelize = require("sequelize");
+const Op = Sequelize.Op;
 
 const getProducts = async(req,res)=>{
     try{
 
-        console.log("hiit products")
-        const{type,category} =req.query;
+        
+        const{type,category,search} =req.query;
 
         let filter ={};
 
@@ -15,6 +17,14 @@ const getProducts = async(req,res)=>{
         if(category){
             filter.category =category;
         }
+
+        if(search){
+            filter.name ={
+                [Op.like]: `%${search}%`
+            };
+        }
+
+        console.log("Final Filters:",filter)
 
         const products = await Product.findAll({
             where:filter

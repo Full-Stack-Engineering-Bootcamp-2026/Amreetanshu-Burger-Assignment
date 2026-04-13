@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { useDispatch,useSelector } from "react-redux";
 import { fetchProducts } from "../slices/productSlice";
-import ProductRow from "../components/ProductRow";
-import Header from "../components/Header";
-import Cart from "./Cart";
+import Navbar from "../components/Navbar";
+import FilterBar from "../components/Filterbar";
+import ProductCard from "../components/ProductCard";
 
 export default function Home() {
     const dispatch = useDispatch();
@@ -15,11 +15,17 @@ export default function Home() {
 
     return(
         <div>
-            <Header/>
-            <Cart/>
-            {products.map(p => (
-                <ProductRow key={p.id} product={p} />
+            <Navbar/>
+            {/* <Header/> */}
+            <FilterBar/>
+
+            <div className="p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                 {products.map(p => (
+                <ProductCard key={p.id} product={p} />
             ))}
+
+            </div>
+           
         </div>
     );
 }
