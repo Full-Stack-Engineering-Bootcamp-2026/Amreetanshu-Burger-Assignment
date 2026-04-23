@@ -11,12 +11,14 @@ const Product = sequelize.define( "Product",{
         allowNull: false
     },
     category:{
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
+        allowNull:false
 
     },
     type:{
 
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
+        allowNull:false
 
     },
 

@@ -26,7 +26,7 @@ const check = async(req,res)=>{
         name,
         email,
         actualAmount,
-        optimizedAmount:optimizedTotal, //temperory need to change it
+        optimizedAmount:optimizedTotal, 
         appliedCombos,
      });
 
